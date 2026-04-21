@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .form-control {
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .form-control label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .form-control input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .form-control.success input {
+      border-color: #2ecc71;
+    }
+
+    .form-control.error input {
+      border-color: #e74c3c;
+    }
+
+    .form-control small {
+      color: #e74c3c;
+      position: absolute;
+      bottom: -18px;
+      left: 0;
+      visibility: hidden;
+    }
+
+    .form-control.error small {
+      visibility: visible;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #3498db;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registration Form</h2>
+    <form id="myForm">
+      <div class="form-control">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <small>Error message</small>
+      </div>
+
+      <div class="form-control">
+        <label for="email">Email</label>
+        <input type="text" id="email" placeholder="Enter your email">
+        <small>Error message</small>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('myForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // prevent form submission
+      validateInputs();
+    });
+
+    function validateInputs() {
+      const nameValue = nameInput.value.trim();
+      const emailValue = emailInput.value.trim();
+
+      // Name validation
+      if (nameValue === '') {
+        setError(nameInput, 'Name cannot be blank');
+      } else {
+        setSuccess(nameInput);
+      }
+
+      // Email validation
+      if (emailValue === '') {
+        setError(emailInput, 'Email cannot be blank');
+      } else if (!isValidEmail(emailValue)) {
+        setError(emailInput, 'Email is not valid');
+      } else {
+        setSuccess(emailInput);
+      }
+    }
+
+    function setError(input, message) {
+      const formControl = input.parentElement;
+      const small = formControl.querySelector('small');
+      small.innerText = message;
+      formControl.className = 'form-control error';
+    }
+
+    function setSuccess(input) {
+      const formControl = input.parentElement;
+      formControl.className = 'form-control success';
+    }
+
+    function isValidEmail(email) {
+      // Basic email regex
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+  </script>
+</body>
+</html>
